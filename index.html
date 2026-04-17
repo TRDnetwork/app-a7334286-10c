@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head><script>window.__SUPABASE_URL__="https://wmxnwapnfurwoalvkkwh.supabase.co";window.__SUPABASE_ANON_KEY__="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndteG53YXBuZnVyd29hbHZra3doIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU5MDgwODEsImV4cCI6MjA5MTQ4NDA4MX0.BNgF4LD35_Ooxtkv5Pok8ldrBeHPOCDauv-ZYG1v7_Q";</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SubFlow - Subscription Management</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Critical above-the-fold CSS */
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #f8f9fc;
+        color: #1a1d2e;
+        line-height: 1.6;
+      }
+      .loading {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-size: 1.2rem;
+        color: #6c7381;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loading" class="loading">Loading...</div>
+    <div id="app" class="app" style="display: none;">
+      <header class="header">
+        <h1>SubFlow</h1>
+        <button id="signOut" class="btn btn-outline">Sign Out</button>
+      </header>
+
+      <main class="main">
+        <!-- Auth Gate -->
+        <section id="authGate" class="auth-gate">
+          <h2>Welcome Back</h2>
+          <form id="authForm">
+            <input type="email" id="email" placeholder="Email" required />
+            <input type="password" id="password" placeholder="Password" required />
+            <div class="form-buttons">
+              <button type="button" id="signInBtn" class="btn btn-primary">Sign In</button>
+              <button type="button" id="signUpBtn" class="btn btn-outline">Sign Up</button>
+            </div>
+            <p id="authError" class="error-text"></p>
+          </form>
+        </section>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="dashboard" style="display: none;">
+          <aside class="sidebar">
+            <h3>Subscription Status</h3>
+            <div class="status-card">
+              <p><strong>Plan:</strong> <span id="plan">-</span></p>
+              <p><strong>Status:</strong> <span id="status">-</span></p>
+              <p><strong>Customer ID:</strong> <span id="customerId">-</span></p>
+              <p><strong>Subscription ID:</strong> <span id="subscriptionId">-</span></p>
+            </div>
+          </aside>
+
+          <div class="content">
+            <section class="pricing-section">
+              <h2>Upgrade Your Plan</h2>
+              <div class="pricing-grid">
+                <!-- Free Plan -->
+                <div class="pricing-card">
+                  <h3>Free</h3>
+                  <div class="price">$0<span>/month</span></div>
+                  <ul>
+                    <li>Basic features</li>
+                    <li>Limited support</li>
+                    <li>1 project</li>
+                  </ul>
+                  <button class="btn btn-outline select-plan" data-plan="free">Current Plan</button>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="pricing-card">
+                  <h3>Pro</h3>
+                  <div class="price">$19<span>/month</span></div>
+                  <ul>
+                    <li>All Free features</li>
+                    <li>Priority support</li>
+                    <li>Unlimited projects</li>
+                    <li>Advanced analytics</li>
+                  </ul>
+                  <button class="btn btn-primary select-plan" data-plan="pro">Choose Pro</button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="pricing-card">
+                  <h3>Enterprise</h3>
+                  <div class="price">$49<span>/month</span></div>
+                  <ul>
+                    <li>All Pro features</li>
+                    <li>Dedicated account manager</li>
+                    <li>SLA guarantees</li>
+                    <li>Custom integrations</li>
+                  </ul>
+                  <button class="btn btn-accent select-plan" data-plan="enterprise">Choose Enterprise</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="billing-history">
+              <h3>Billing History</h3>
+              <table id="billingTable">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="billingEmpty" style="text-align: center; display: none;">No billing events yet.</p>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
